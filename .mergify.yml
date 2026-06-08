@@ -99,3 +99,15 @@ pull_request_rules:
       label:
         remove:
           - ready-to-merge
+
+  - name: queue monthly automation PRs
+    conditions:
+      - label = monthly-automation
+      - -closed
+      - -merged
+      - check-success = @github-actions/DVT eval harness
+      - check-success = @github-actions/Guardrail config
+      - check-success = @github-actions/Validate links and formatting
+    actions:
+      queue:
+        name: default

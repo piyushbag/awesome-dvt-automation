@@ -38,6 +38,10 @@ def main() -> int:
     if sha and repo:
         payload["commit_url"] = f"{server}/{repo}/commit/{sha}"
 
+    pr_url = os.environ.get("PR_URL", "").strip()
+    if pr_url:
+        payload["pr_url"] = pr_url
+
     body = json.dumps(payload).encode("utf-8")
     headers = {
         "Content-Type": "application/json",
