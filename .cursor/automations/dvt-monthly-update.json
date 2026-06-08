@@ -1,0 +1,22 @@
+{
+  "name": "DVT Automation Monthly Update Notification",
+  "description": "Posts a Cursor chat summary when awesome-dvt-automation monthly discovery opens or updates a PR.",
+  "workflow": {
+    "triggers": [
+      {
+        "webhook": {}
+      }
+    ],
+    "actions": [],
+    "prompts": [
+      {
+        "prompt": "You are a notification agent for the awesome-dvt-automation repository.\n\nA GitHub Action just finished the monthly post-silicon validation tool discovery run. The webhook body is JSON with fields like:\n- month_label\n- changed / no_changes\n- featured_tools\n- added_tools\n- delivery (pull_request)\n- pr_url / pr_number / pr_opened\n- workflow_run_url\n- readme_url\n\nWrite a short, friendly Cursor chat message for the repo owner. Structure it like:\n\n1. Title: \"Monthly DVT Automation update — {month_label}\"\n2. One sentence: README updated via PR, or scan found nothing new\n3. PR link if pr_url is present\n4. Bullet list of Featured This Month tools\n5. Bullet list of newly added tools (if any)\n6. Link to the GitHub Actions run\n\nDo not edit code or merge PRs. Notification-only."
+      }
+    ],
+    "model": "",
+    "agentOptions": {
+      "skipInstall": false
+    },
+    "memoryEnabled": false
+  }
+}

@@ -92,7 +92,7 @@ See [docs/labgrid-pytest-quickstart.md](docs/labgrid-pytest-quickstart.md) for a
 | 🔍 ocp-diag-core    | Portable OCP diagnostics framework for platform health checks across heterogeneous hardware. | [Diagnostics](#-platform-diagnostics--fleet-ops) |
 | ✅ pytest           | De facto Python test runner — pairs with labgrid fixtures and hardware markers for lab CI. | [Execution](#️-test-execution--sequencing) |
 
-> 📬 **Watch this repo** to get notified when new tools are added each month.
+> 📬 **Watch this repo** to get notified when new tools are added each month. Discovery runs automatically on the 1st via [monthly automation](.github/MONTHLY_AUTOMATION.md) (opens a PR; Mergify merges when CI passes).
 
 ---
 

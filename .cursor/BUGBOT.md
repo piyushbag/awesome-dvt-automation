@@ -32,6 +32,7 @@ Tool additions must follow CONTRIBUTING table format:
 ## scripts/ and .github/
 
 - `scripts/monthly_update.py` discovery queries must keep `NOT awesome in:name` filters.
+- Monthly automation opens PRs (`monthly-automation` label) — never bypass evals for auto-discovered tool rows.
 - Do not add `pull_request` path filters on `.github/workflows/ci.yml` (breaks Mergify merge conditions).
 - Required CI checks: `Guardrail config`, `DVT eval harness`, `Validate links and formatting`.
 
