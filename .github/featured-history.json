@@ -1,0 +1,8 @@
+{
+  "featured": [
+    {
+      "month": "2026-06",
+      "tools": ["labgrid", "OpenTAP", "PyMeasure", "ocp-diag-core", "pytest"]
+    }
+  ]
+}

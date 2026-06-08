@@ -1,0 +1,22 @@
+{
+  "repo": "awesome-dvt-automation",
+  "scope": "post-silicon validation and platform hardware DVT open-source tooling",
+  "min_tool_entries": 50,
+  "required_readme_sections": [
+    "Why This Exists",
+    "Quick Start",
+    "Featured This Month",
+    "Workflow Map",
+    "Tools by Stage",
+    "Stack Integration Cheatsheet"
+  ],
+  "banned_terms": [
+    "arista",
+    "arjob",
+    "ahardware"
+  ],
+  "banned_term_note": "No employer-specific tools or internal pipeline references in public curation.",
+  "table_columns": 4,
+  "featured_tool_count": 5,
+  "license": "CC0-1.0"
+}

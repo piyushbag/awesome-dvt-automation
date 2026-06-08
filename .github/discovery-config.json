@@ -1,0 +1,88 @@
+{
+  "min_stars": 25,
+  "max_new_tools_per_month": 5,
+  "cooldown_months": 6,
+  "featured_stage_groups": {
+    "lab": {
+      "label": "Lab Infra",
+      "anchor": "#-lab-infrastructure--board-farms",
+      "section_keywords": ["Lab Infrastructure", "Board Farms"]
+    },
+    "instruments": {
+      "label": "Instruments",
+      "anchor": "#-instrument-control--measurement",
+      "section_keywords": ["Instrument Control", "Measurement"]
+    },
+    "execution": {
+      "label": "Execution",
+      "anchor": "#️-test-execution--sequencing",
+      "section_keywords": ["Test Execution", "Sequencing"]
+    },
+    "protocol": {
+      "label": "Protocols",
+      "anchor": "#-protocol--interface-validation",
+      "section_keywords": ["Protocol", "Interface Validation"]
+    },
+    "triage": {
+      "label": "Triage",
+      "anchor": "#-results-triage--dashboards",
+      "section_keywords": ["Results", "Triage", "Dashboards"]
+    }
+  },
+  "searches": [
+    {
+      "section_heading": "### 🏭 Lab Infrastructure & Board Farms",
+      "table_columns": 4,
+      "stack_default": "pytest fixtures, YAML places",
+      "query": "hardware test automation lab board stars:>30 pushed:>2024-06-01",
+      "topics": ["test-automation", "hardware-testing", "embedded"],
+      "description_keywords": ["test", "hardware", "lab", "board", "automation", "embedded", "validation"],
+      "require_any_keywords": ["test", "hardware", "lab", "board", "validation"]
+    },
+    {
+      "section_heading": "### 🔌 Instrument Control & Measurement",
+      "table_columns": 4,
+      "stack_default": "PyVISA / PyMeasure",
+      "query": "scpi instrument measurement automation stars:>30 pushed:>2024-06-01",
+      "topics": ["instrumentation", "test-automation"],
+      "description_keywords": ["instrument", "scpi", "visa", "measurement", "test", "hardware"],
+      "require_any_keywords": ["instrument", "scpi", "visa", "measurement"]
+    },
+    {
+      "section_heading": "### 📡 Protocol & Interface Validation",
+      "table_columns": 4,
+      "stack_default": "pytest + pcap",
+      "query": "network protocol validation test stars:>30 pushed:>2024-06-01",
+      "topics": ["networking", "protocol"],
+      "description_keywords": ["protocol", "network", "ethernet", "pcie", "validation", "packet"],
+      "require_any_keywords": ["protocol", "network", "validation"]
+    },
+    {
+      "section_heading": "### ▶️ Test Execution & Sequencing",
+      "table_columns": 4,
+      "stack_default": "OpenTAP / pytest",
+      "query": "hardware test framework sequencer stars:>30 pushed:>2024-06-01",
+      "topics": ["test-automation", "testing"],
+      "description_keywords": ["test", "hardware", "automation", "framework", "sequencer", "validation"],
+      "require_any_keywords": ["test", "hardware", "automation"]
+    },
+    {
+      "section_heading": "### 📊 Results, Triage & Dashboards",
+      "table_columns": 4,
+      "stack_default": "CI artifacts",
+      "query": "test report dashboard triage stars:>30 pushed:>2024-06-01",
+      "topics": ["testing", "monitoring"],
+      "description_keywords": ["test", "report", "dashboard", "result", "triage", "junit"],
+      "require_any_keywords": ["test", "report", "dashboard", "result"]
+    },
+    {
+      "section_heading": "### 🤖 AI & Agentic Lab Automation",
+      "table_columns": 4,
+      "stack_default": "Log / report hooks",
+      "query": "hardware test log analysis automation stars:>20 pushed:>2024-06-01",
+      "topics": ["automation", "machine-learning"],
+      "description_keywords": ["test", "hardware", "log", "analysis", "automation", "validation"],
+      "require_any_keywords": ["test", "hardware", "log", "automation"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# CodeRabbit OFF for awesome-dvt-automation (org app may stay installed for other repos).
+# Reviews: Cursor Bugbot (.cursor/BUGBOT.md) + Mergify.
+#
+# Also disable repo access in app.coderabbit.ai if the app is org-wide.
+
+language: en-US
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: false
+  review_status: false
+  poem: false
+  auto_review:
+    enabled: false
+    drafts: false
+    base_branches: []
+  path_filters:
+    - "!**"
+
+chat:
+  auto_reply: false
+
+knowledge_base:
+  opt_out: true
+
+issue_enrichment:
+  auto_enrich:
+    enabled: false

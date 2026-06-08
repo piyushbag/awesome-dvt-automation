@@ -1,0 +1,38 @@
+# Python toolchain helpers for the awesome-dvt-automation lab stack
+# Install with: pip install -r requirements.txt
+
+# PyMeasure — Python instrument control for automated bench testing
+# https://github.com/pymeasure/pymeasure
+pymeasure>=0.13.0
+
+# PyVISA — VISA bindings for GPIB, USB-TMC, LXI, and serial instruments
+# https://github.com/pyvisa/pyvisa
+pyvisa>=1.14.0
+
+# pyvisa-py — pure-Python VISA backend for Linux lab hosts
+# https://github.com/pyvisa/pyvisa-py
+pyvisa-py>=0.7.0
+
+# labgrid — board farm control with pytest plugin
+# https://github.com/labgrid-project/labgrid
+labgrid>=24.0.0
+
+# pytest — test runner for lab automation
+# https://github.com/pytest-dev/pytest
+pytest>=8.0.0
+
+# scapy — packet crafting and protocol validation
+# https://github.com/secdev/scapy
+scapy>=2.5.0
+
+# scikit-rf — RF/S-parameter analysis for SerDes and high-speed validation
+# https://github.com/scikit-rf/scikit-rf
+scikit-rf>=0.30.0
+
+# smbus2 — I2C/SMBus access for PMIC and sensor validation
+# https://github.com/kplinde/smbus2
+smbus2>=0.4.0
+
+# pandas — tabular analysis of instrument exports and regression diffs
+# https://github.com/pandas-dev/pandas
+pandas>=2.0.0

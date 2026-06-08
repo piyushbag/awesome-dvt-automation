@@ -1,0 +1,22 @@
+{
+  "suites": [
+    {
+      "id": "structure",
+      "description": "README sections, required files, and discovery config"
+    },
+    {
+      "id": "guardrails",
+      "description": "Banned employer terms and CONTRIBUTING exclusion rules"
+    },
+    {
+      "id": "tools",
+      "description": "Tool table format, minimum count, and link hygiene"
+    },
+    {
+      "id": "scripts",
+      "description": "Automation scripts compile and import cleanly"
+    }
+  ],
+  "run_command": "python3 evals/check.py",
+  "guardrail_command": "python3 scripts/validate-guardrails.py"
+}

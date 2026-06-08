@@ -1,0 +1,18 @@
+---
+description: Paxel coaching for awesome-dvt-automation — direct push, review diff, monthly automation observability
+alwaysApply: true
+---
+
+# awesome-dvt-automation workspace
+
+Scope: **awesome-dvt-automation only** — post-silicon validation OSS curation.
+
+Before coding: repo, branch, goal, files in/out of scope, verify command, deploy path (direct push per repo convention).
+
+**Hard rule:** No employer-specific tools, internal IP, or proprietary pipeline references in README or docs.
+
+Before commit/push: run `python3 evals/check.py` and `python3 scripts/validate-guardrails.py`; show diff summary and CI check names.
+
+Merge path: PR → CI (eval harness + guardrails + links) → Cursor Bugbot → Mergify auto-merge.
+
+Pass/fail: README live on GitHub, links valid, human-readable notification on monthly run.

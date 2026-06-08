@@ -1,0 +1,26 @@
+{
+  "ignorePatterns": [
+    { "pattern": "^https://star-history.com" },
+    { "pattern": "^https://api.star-history.com" },
+    { "pattern": "^https://raw.githubusercontent.com/andreasbm" },
+    { "pattern": "^http://urjtag.org" },
+    { "pattern": "^https://openocd.org" },
+    { "pattern": "^https://sigrok.org" },
+    { "pattern": "^https://opentap.io" },
+    { "pattern": "^https://www.opencompute.org" },
+    { "pattern": "^https://pcisig.com" },
+    { "pattern": "^https://www.wilsonresearch.com" },
+    { "pattern": "^https://reddit.com" },
+    { "pattern": "^https://www.eevblog.com" },
+    { "pattern": "^https://obsidian.md" },
+    { "pattern": "^https://android.googlesource.com" },
+    { "pattern": "^https://git.kernel.org" },
+    { "pattern": "^https://salsa.debian.org" },
+    { "pattern": "^https://labgrid.readthedocs.io" }
+  ],
+  "aliveStatusCodes": [200, 206],
+  "timeout": "20s",
+  "retryOn429": true,
+  "retryCount": 3,
+  "fallbackRetryDelay": "30s"
+}

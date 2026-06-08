@@ -1,0 +1,98 @@
+name: Monthly Tool Discovery & Featured Update
+
+on:
+  schedule:
+    # 09:00 UTC on the 1st of every month
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview changes without committing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  monthly-update:
+    name: Discover tools and update README
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set month label
+        id: month
+        run: echo "label=$(date -u +'%B %Y')" >> "$GITHUB_OUTPUT"
+
+      - name: Run monthly updater
+        id: updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/monthly_update.py --dry-run
+          else
+            python scripts/monthly_update.py
+          fi
+
+      - name: Persist run summary
+        if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
+        run: cp .github/last-monthly-run.json "$RUNNER_TEMP/last-monthly-run.json"
+
+      - name: Validate Markdown
+        if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+          config: ".github/.markdownlint.json"
+
+      - name: Commit and push changes
+        id: commit
+        if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
+        env:
+          PUSH_TOKEN: ${{ secrets.WORKFLOW_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet README.md .github/featured-history.json; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md .github/featured-history.json
+          git commit -m "$(cat <<EOF
+          Monthly update: ${{ steps.month.outputs.label }} tool discovery and featured rotation.
+
+          Automated discovery via GitHub API plus Featured This Month refresh.
+          EOF
+          )"
+          git remote set-url origin "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Cursor automation
+        if: always() && steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
+        continue-on-error: true
+        env:
+          CURSOR_AUTOMATION_WEBHOOK_URL: ${{ secrets.CURSOR_AUTOMATION_WEBHOOK_URL }}
+          CURSOR_AUTOMATION_WEBHOOK_KEY: ${{ secrets.CURSOR_AUTOMATION_WEBHOOK_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SHA: ${{ steps.commit.outputs.sha || github.sha }}
+        run: |
+          cp "$RUNNER_TEMP/last-monthly-run.json" .github/last-monthly-run.json
+          python scripts/notify_cursor.py
