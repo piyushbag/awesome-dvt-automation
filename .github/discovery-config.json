@@ -13,15 +13,25 @@
       "anchor": "#-instrument-control--measurement",
       "section_keywords": ["Instrument Control", "Measurement"]
     },
-    "execution": {
-      "label": "Execution",
-      "anchor": "#️-test-execution--sequencing",
-      "section_keywords": ["Test Execution", "Sequencing"]
+    "bringup": {
+      "label": "Bring-up",
+      "anchor": "#-silicon-bring-up--boot",
+      "section_keywords": ["Silicon Bring-up", "Boot"]
     },
     "protocol": {
       "label": "Protocols",
       "anchor": "#-protocol--interface-validation",
       "section_keywords": ["Protocol", "Interface Validation"]
+    },
+    "execution": {
+      "label": "Execution",
+      "anchor": "#️-test-execution--sequencing",
+      "section_keywords": ["Test Execution", "Sequencing"]
+    },
+    "serdes": {
+      "label": "SerDes",
+      "anchor": "#-serdes--high-speed-signal-integrity",
+      "section_keywords": ["SerDes", "High-Speed"]
     },
     "triage": {
       "label": "Triage",
@@ -49,6 +59,15 @@
       "require_any_keywords": ["instrument", "scpi", "visa", "measurement"]
     },
     {
+      "section_heading": "### 🚀 Silicon Bring-up & Boot",
+      "table_columns": 4,
+      "stack_default": "labgrid / OpenOCD",
+      "query": "jtag openocd embedded bring-up test stars:>25 pushed:>2024-06-01",
+      "topics": ["embedded", "jtag"],
+      "description_keywords": ["jtag", "boot", "firmware", "embedded", "debug", "flash", "bring"],
+      "require_any_keywords": ["jtag", "boot", "embedded", "debug", "firmware"]
+    },
+    {
       "section_heading": "### 📡 Protocol & Interface Validation",
       "table_columns": 4,
       "stack_default": "pytest + pcap",
@@ -56,6 +75,24 @@
       "topics": ["networking", "protocol"],
       "description_keywords": ["protocol", "network", "ethernet", "pcie", "validation", "packet"],
       "require_any_keywords": ["protocol", "network", "validation"]
+    },
+    {
+      "section_heading": "### 📶 SerDes & High-Speed Signal Integrity",
+      "table_columns": 4,
+      "stack_default": "pytest + instrument CSV",
+      "query": "serdes pcie signal integrity validation stars:>15 pushed:>2024-06-01",
+      "topics": ["signal-processing"],
+      "description_keywords": ["serdes", "pcie", "signal", "integrity", "high-speed", "pam4", "eye"],
+      "require_any_keywords": ["serdes", "pcie", "signal", "integrity"]
+    },
+    {
+      "section_heading": "### ⚡ Power & Energy Validation",
+      "table_columns": 4,
+      "stack_default": "pytest on Linux DUT",
+      "query": "power measurement validation hardware stars:>20 pushed:>2024-06-01",
+      "topics": ["power", "energy"],
+      "description_keywords": ["power", "energy", "rapl", "thermal", "measurement", "validation"],
+      "require_any_keywords": ["power", "energy", "measurement"]
     },
     {
       "section_heading": "### ▶️ Test Execution & Sequencing",
@@ -74,6 +111,24 @@
       "topics": ["testing", "monitoring"],
       "description_keywords": ["test", "report", "dashboard", "result", "triage", "junit"],
       "require_any_keywords": ["test", "report", "dashboard", "result"]
+    },
+    {
+      "section_heading": "### 🔄 CI/CD & Hardware Regression",
+      "table_columns": 4,
+      "stack_default": "self-hosted runner",
+      "query": "hardware regression test ci automation stars:>25 pushed:>2024-06-01",
+      "topics": ["continuous-integration", "test-automation"],
+      "description_keywords": ["hardware", "regression", "ci", "test", "automation", "runner"],
+      "require_any_keywords": ["hardware", "test", "ci", "regression"]
+    },
+    {
+      "section_heading": "### 🔍 Platform Diagnostics & Fleet Ops",
+      "table_columns": 4,
+      "stack_default": "JSON → dashboards",
+      "query": "platform diagnostics bmc hardware health stars:>20 pushed:>2024-06-01",
+      "topics": ["monitoring", "diagnostics"],
+      "description_keywords": ["diagnostic", "bmc", "platform", "health", "hardware", "fleet"],
+      "require_any_keywords": ["diagnostic", "platform", "hardware", "health"]
     },
     {
       "section_heading": "### 🤖 AI & Agentic Lab Automation",

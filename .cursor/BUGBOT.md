@@ -4,7 +4,7 @@ Project: public curated list of **post-silicon validation** open-source tools. C
 
 ## Hard guardrails (blocking)
 
-- **No employer-specific tooling** — do not add Arista, internal pipeline names, or proprietary lab tools without a public OSS release.
+- **No employer-specific tooling** — do not add employer names, internal pipeline names, or proprietary lab tools without a public OSS release.
 - **No weakening evals** — do not lower `min_tool_entries`, remove `banned_terms`, or skip CI checks without explicit maintainer approval in the PR description.
 - **Clean-room curation** — entries must be publicly documented OSS tools; no NDA-only or internal-only utilities.
 
@@ -32,6 +32,7 @@ Tool additions must follow CONTRIBUTING table format:
 ## scripts/ and .github/
 
 - `scripts/monthly_update.py` discovery queries must keep `NOT awesome in:name` filters.
+- Monthly automation opens PRs (`monthly-automation` label) — never bypass evals for auto-discovered tool rows.
 - Do not add `pull_request` path filters on `.github/workflows/ci.yml` (breaks Mergify merge conditions).
 - Required CI checks: `Guardrail config`, `DVT eval harness`, `Validate links and formatting`.
 

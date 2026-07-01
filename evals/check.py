@@ -135,8 +135,20 @@ def check_discovery_config(results: list[tuple[str, bool, str]]) -> None:
         data = json.loads(path.read_text(encoding="utf-8"))
         ok = bool(data.get("searches")) and bool(data.get("featured_stage_groups"))
         record(results, "discovery-config.json structure", ok)
+        searches = data.get("searches", [])
+        record(results, "discovery-config has >=10 search queries", len(searches) >= 10, f"found {len(searches)}")
     except json.JSONDecodeError as exc:
         record(results, "discovery-config.json structure", False, str(exc))
+
+
+def check_monthly_automation(results: list[tuple[str, bool, str]]) -> None:
+    workflow = ROOT / ".github/workflows/monthly-update.yml"
+    text = workflow.read_text(encoding="utf-8") if workflow.exists() else ""
+    record(results, "monthly workflow exists", workflow.is_file())
+    record(results, "monthly workflow uses PR delivery", "gh pr create" in text)
+    record(results, "monthly workflow runs eval harness", "evals/check.py" in text)
+    doc = ROOT / ".github/MONTHLY_AUTOMATION.md"
+    record(results, "monthly automation docs exist", doc.is_file())
 
 
 def check_scripts_compile(results: list[tuple[str, bool, str]]) -> None:
@@ -159,6 +171,7 @@ def run_suite(selected: set[str] | None = None) -> int:
             check_readme_sections(results, criteria),
             check_discovery_config(results),
             check_featured_section(results, criteria),
+            check_monthly_automation(results),
         ),
         "guardrails": lambda: (
             check_banned_terms(results, criteria),

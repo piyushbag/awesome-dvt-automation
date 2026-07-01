@@ -53,7 +53,16 @@ DENY_REPO_NAMES = {
     "opentap",
     "pytest",
 }
+CRITERIA = ROOT / "evals" / "criteria" / "inclusion-criteria.json"
 GITHUB_REPO = re.compile(r"https?://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/\s)]+)")
+
+
+def load_banned_terms() -> tuple[str, ...]:
+    if not CRITERIA.exists():
+        return ("arista", "arjob", "ahardware")
+    data = json.loads(CRITERIA.read_text(encoding="utf-8"))
+    terms = data.get("banned_terms") or []
+    return tuple(str(term).lower() for term in terms)
 
 EMOJI_KEYWORDS = [
     (("lab", "board", "farm", "embedded"), "🏭"),
@@ -279,6 +288,9 @@ def repo_qualifies(
         return False
     if "mirror" in description and "source" in description:
         return False
+    for term in load_banned_terms():
+        if term in full_name or term in description:
+            return False
     keywords = search_cfg.get("description_keywords", [])
     if keywords and not description_matches_keywords(description, search_cfg):
         return False
@@ -507,6 +519,10 @@ def write_run_summary(
         "added_tools": added,
         "repo": "piyushbag/awesome-dvt-automation",
         "readme_url": "https://github.com/piyushbag/awesome-dvt-automation#-featured-this-month",
+        "delivery": "pull_request",
+        "pr_url": "",
+        "pr_number": "",
+        "pr_opened": False,
     }
     RUN_SUMMARY.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote run summary to {RUN_SUMMARY}")
