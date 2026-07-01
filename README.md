@@ -48,6 +48,13 @@
 
 Most "hardware test" lists stop at oscilloscopes and logic analyzers. Real post-silicon validation is a **12-stage pipeline**, and broken toolchains in any stage kill bring-up velocity. This repo covers **everything** — from test planning to fleet regression — with open-source tools that plug into your existing lab stack or replace proprietary stages entirely.
 
+**Practitioner guides (Piyush Bag):**
+
+- [The open-source post-silicon validation stack](https://www.piyushbag.com/blog/open-source-post-silicon-validation-stack) — stage-by-stage companion to this list
+- [Why hardware test teams need MCP before another agent dashboard](https://www.piyushbag.com/blog/why-hardware-test-teams-need-mcp-before-agent-dashboards) — agentic AI and design verification test automation with MCP tool contracts
+- [Agentic AI for hardware engineering operations](https://www.piyushbag.com/blog/agentic-ai-hardware-engineering-operations) — closed-loop DVT and factory ops, not another dashboard
+- [Full blog: agentic AI, design verification & test automation](https://www.piyushbag.com/blog)
+
 - 🏭 **Full pipeline coverage** — planning, lab infra, instruments, bring-up, protocols, SerDes, power, thermal, execution, triage, CI/CD, and agents.
 - 🔧 **Stack-first integration notes** — every tool documents how it connects to OpenTAP, labgrid, PyMeasure, pytest, and SCPI/LXI instruments.
 - 🤖 **Agent-ready** — modern scripting and AI patterns for log triage, report parsing, and lab orchestration.
@@ -92,7 +99,7 @@ See [docs/labgrid-pytest-quickstart.md](docs/labgrid-pytest-quickstart.md) for a
 | 🔍 ocp-diag-core    | Portable OCP diagnostics framework for platform health checks across heterogeneous hardware. | [Diagnostics](#-platform-diagnostics--fleet-ops) |
 | ✅ pytest           | De facto Python test runner — pairs with labgrid fixtures and hardware markers for lab CI. | [Execution](#️-test-execution--sequencing) |
 
-> 📬 **Watch this repo** to get notified when new tools are added each month.
+> 📬 **Watch this repo** to get notified when new tools are added each month. Discovery runs automatically on the 1st via [monthly automation](.github/MONTHLY_AUTOMATION.md) (opens a PR; Mergify merges when CI passes).
 
 ---
 

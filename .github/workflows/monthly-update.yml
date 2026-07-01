@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -32,7 +33,9 @@ jobs:
 
       - name: Set month label
         id: month
-        run: echo "label=$(date -u +'%B %Y')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "label=$(date -u +'%B %Y')" >> "$GITHUB_OUTPUT"
+          echo "key=$(date -u +'%Y-%m')" >> "$GITHUB_OUTPUT"
 
       - name: Run monthly updater
         id: updater
@@ -45,9 +48,9 @@ jobs:
             python scripts/monthly_update.py
           fi
 
-      - name: Persist run summary
+      - name: Run eval harness on updated README
         if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
-        run: cp .github/last-monthly-run.json "$RUNNER_TEMP/last-monthly-run.json"
+        run: python3 evals/check.py
 
       - name: Validate Markdown
         if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
@@ -56,21 +59,23 @@ jobs:
           globs: "**/*.md"
           config: ".github/.markdownlint.json"
 
-      - name: Commit and push changes
-        id: commit
+      - name: Open pull request with changes
+        id: pr
         if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
         env:
-          PUSH_TOKEN: ${{ secrets.WORKFLOW_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.WORKFLOW_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet README.md .github/featured-history.json; then
-            echo "committed=false" >> "$GITHUB_OUTPUT"
-            echo "No changes to commit."
+            echo "opened=false" >> "$GITHUB_OUTPUT"
+            echo "No README changes to publish."
             exit 0
           fi
 
+          BRANCH="automated/monthly-${{ steps.month.outputs.key }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git checkout -b "$BRANCH"
           git add README.md .github/featured-history.json
           git commit -m "$(cat <<EOF
           Monthly update: ${{ steps.month.outputs.label }} tool discovery and featured rotation.
@@ -78,10 +83,74 @@ jobs:
           Automated discovery via GitHub API plus Featured This Month refresh.
           EOF
           )"
-          git remote set-url origin "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push origin HEAD:main
-          echo "committed=true" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git push origin "$BRANCH"
+
+          gh label create "monthly-automation" \
+            --color "1D76DB" \
+            --description "Automated monthly tool discovery PR" \
+            2>/dev/null || true
+
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ] && [ "$EXISTING" != "null" ]; then
+            PR_URL=$(gh pr view "$EXISTING" --json url --jq '.url')
+            echo "number=$EXISTING" >> "$GITHUB_OUTPUT"
+            echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
+            echo "opened=false" >> "$GITHUB_OUTPUT"
+            echo "Reused open PR #$EXISTING"
+            exit 0
+          fi
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Monthly update: ${{ steps.month.outputs.label }}" \
+            --label "monthly-automation" \
+            --body "$(cat <<EOF
+          ## Summary
+          Automated monthly discovery of post-silicon validation / DVT automation tools.
+
+          - Rotates **Featured This Month**
+          - Adds up to 5 new qualifying tools from GitHub search
+          - Eval harness passed before PR creation
+
+          ## Verify
+          - [ ] Featured tools look correct
+          - [ ] New tool rows match CONTRIBUTING format
+          - [ ] No employer-specific entries
+
+          Mergify will auto-merge when CI and Bugbot checks pass.
+
+          ---
+          *Workflow run:* ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EOF
+          )")
+
+          PR_NUMBER=$(gh pr view "$PR_URL" --json number --jq '.number')
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
+          echo "opened=true" >> "$GITHUB_OUTPUT"
+
+      - name: Persist run summary
+        if: steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_OPENED: ${{ steps.pr.outputs.opened }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary_path = Path(".github/last-monthly-run.json")
+          data = json.loads(summary_path.read_text(encoding="utf-8"))
+          data["delivery"] = "pull_request"
+          data["pr_url"] = os.environ.get("PR_URL") or ""
+          data["pr_number"] = os.environ.get("PR_NUMBER") or ""
+          data["pr_opened"] = os.environ.get("PR_OPENED") == "true"
+          summary_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+          cp .github/last-monthly-run.json "$RUNNER_TEMP/last-monthly-run.json"
 
       - name: Notify Cursor automation
         if: always() && steps.updater.outcome == 'success' && !((github.event_name == 'workflow_dispatch') && (inputs.dry_run == true))
@@ -92,7 +161,10 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_SHA: ${{ steps.commit.outputs.sha || github.sha }}
+          GITHUB_SHA: ${{ github.sha }}
+          PR_URL: ${{ steps.pr.outputs.url }}
         run: |
-          cp "$RUNNER_TEMP/last-monthly-run.json" .github/last-monthly-run.json
+          if [ -f "$RUNNER_TEMP/last-monthly-run.json" ]; then
+            cp "$RUNNER_TEMP/last-monthly-run.json" .github/last-monthly-run.json
+          fi
           python scripts/notify_cursor.py
